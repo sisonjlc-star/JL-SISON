@@ -1,0 +1,161 @@
+@font-face{font-family:"National Park";src:url(fonts/NationalPark-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans-Regular.ttf) format("truetype");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(fonts/InstrumentSans-Bold.ttf) format("truetype");font-weight:700;font-display:swap}
+
+:root{
+  --ink:#0f2e2a; --ink-2:#1b453e; --muted:#48625b; --paper:#e6efe9; --white:#f8fbf9; --glow:#ffd257;
+  --coral:#ff7352; --pink:#f9aebd; --sky:#86cdec; --leaf:#97d177; --amber:#ffb53c;
+  --gutter:clamp(1.25rem,4vw,4rem);
+  --sign:"National Park","Trebuchet MS",sans-serif;
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:1.5rem;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--ink);color:var(--ink);font:400 1.0625rem/1.6 "Instrument Sans","Segoe UI",sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{font-family:var(--sign);font-weight:700;line-height:1.08;text-wrap:balance}
+h2{font-size:clamp(2rem,4vw,3.25rem);letter-spacing:-.015em}
+a{color:inherit;text-underline-offset:.2em}
+::selection{background:var(--glow);color:var(--ink)}
+:focus-visible{outline:3px solid var(--focus,var(--ink));outline-offset:3px;border-radius:3px}
+main:focus{outline:none}
+.wrap{max-width:86rem;margin-inline:auto;padding-inline:var(--gutter)}
+.defs{position:absolute}
+.skip{position:absolute;left:1rem;top:-6rem;z-index:9;background:var(--glow);padding:.75rem 1.25rem;font-weight:700}
+.skip:focus{top:1rem}
+
+/* Hero */
+.hero{--focus:var(--glow);color:var(--white)}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0 2rem;padding:1rem var(--gutter)}
+.bar a{display:inline-block;padding:.625rem 0;text-decoration:none}
+.brand{font:700 1.375rem/1.2 var(--sign)}
+.bar nav{display:flex;flex-wrap:wrap;gap:0 clamp(.75rem,2.5vw,2.25rem)}
+.bar nav a{text-decoration:underline transparent 2px;transition:text-decoration-color .2s}
+.bar nav a:hover{text-decoration-color:var(--glow)}
+
+.intro{--floor:clamp(11rem,25svh,16rem);position:relative}
+.intro-text{padding:clamp(1.5rem,4svh,3rem) var(--gutter) 0;position:relative;z-index:1}
+h1{font-size:clamp(2.5rem,6.4vw,6rem);letter-spacing:-.025em;line-height:.98;max-width:9.5em}
+.lead{margin-top:1.25rem;max-width:34rem;font-size:1.1875rem;line-height:1.5;color:#d3e3da}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-top:1.5rem}
+.btn{display:inline-block;padding:.75rem 1.375rem;border:2px solid var(--glow);border-radius:6px;background:var(--glow);color:var(--ink);font-weight:700;text-decoration:none;transition:background .2s,color .2s,transform .2s var(--ease)}
+.btn:hover{background:var(--white);border-color:var(--white)}
+.btn:active{transform:translateY(1px)}
+.ghost{background:none;color:var(--white);border-color:#7fa093}
+.ghost:hover{color:var(--ink)}
+
+/* The mall: 149 columns, one per month from August 2014 */
+.street-in{min-width:62.5rem;padding-inline:var(--gutter)}
+.mall,.years{display:grid;grid-template-columns:repeat(149,minmax(0,1fr))}
+.mall{grid-template-rows:var(--floor) var(--floor)}
+.mall>li{grid-column:calc(var(--s) + 1)/span var(--d);grid-row:2;min-width:0}
+.mall>.up{grid-row:1}
+.mall>.tall{grid-row:1/3}
+.unit a{position:relative;display:flex;flex-direction:column;height:100%;color:var(--ink);text-decoration:none;border-inline:3px solid var(--ink)}
+.unit a:focus-visible{z-index:2;outline-offset:2px}
+.sign{display:grid;place-items:center;flex:none;min-height:2.75rem;padding:.4rem .5rem;background:var(--c);font:700 1.0625rem/1.1 var(--sign);text-align:center}
+.tall .sign{min-height:4rem;font-size:clamp(1.125rem,1.7vw,1.625rem)}
+.up .sign{font-size:.9375rem}
+.awning,.contact-awning{--w:22px;flex:none;height:22px;background:repeating-linear-gradient(90deg,var(--c) 0 var(--w),var(--white) var(--w) calc(var(--w)*2));
+  -webkit-mask:linear-gradient(#000 0 0) top/100% 50% no-repeat,radial-gradient(circle at 50% 50%,#000 10.5px,transparent 11px) 0 0/var(--w) 100%;
+  mask:linear-gradient(#000 0 0) top/100% 50% no-repeat,radial-gradient(circle at 50% 50%,#000 10.5px,transparent 11px) 0 0/var(--w) 100%}
+.awning{position:relative;z-index:1;margin-bottom:-22px;transform-origin:top;transition:transform .45s var(--ease)}
+.win{display:block;flex:1;min-height:0;width:100%;background:var(--glow);transition:background .3s}
+.unit a:hover .awning,.unit a:focus-visible .awning{transform:scaleY(1.7)}
+.unit a:hover .win,.unit a:focus-visible .win{background:#ffe59a}
+.kiosk a{justify-content:flex-end}
+.kiosk .win{flex:0 0 46%}
+.kiosk .awning{--w:33.34%;-webkit-mask-image:linear-gradient(#000 0 0),radial-gradient(circle closest-side,#000 96%,transparent);mask-image:linear-gradient(#000 0 0),radial-gradient(circle closest-side,#000 96%,transparent);height:16px;margin-bottom:-16px}
+.blade{align-self:center;writing-mode:vertical-rl;padding:.75rem .3rem;background:var(--c);font:700 .875rem/1.1 var(--sign);white-space:nowrap}
+.tree svg{display:block;width:100%;height:100%}
+.years{background:var(--ink-2);border-top:6px solid var(--paper);font-size:.875rem;font-variant-numeric:tabular-nums}
+.years li{grid-column:calc(var(--s) + 1)/span 12;grid-row:1;padding:.35rem 0 .45rem .45rem;border-left:1px solid #7fa093}
+.key{padding:.75rem var(--gutter) 1.5rem;font-size:.9375rem;color:#d3e3da}
+
+@media (min-width:68.75rem){
+  .intro{display:flex;flex-direction:column;min-height:calc(100svh - 4.8rem)}
+  .intro-text{max-width:68%}
+  /* the text sits in the open sky left of the upper floor */
+  .street{margin-top:calc(4rem - var(--floor));flex:1;display:flex;align-items:flex-end}
+  .street-in{width:100%;min-width:0}
+}
+@media (max-width:68.74rem){
+  /* rtl scroller opens on the current job, at the right-hand end */
+  .street{overflow-x:auto;direction:rtl;margin-top:2rem;scrollbar-color:var(--glow) var(--ink-2)}
+  .street-in{direction:ltr;width:62.5rem}
+}
+
+/* Below the street */
+.page{--focus:var(--ink);background:var(--white);color:var(--ink)}
+.profile{padding-block:clamp(4.5rem,10vw,8.5rem)}
+.profile h2{font-size:clamp(1.5rem,2.2vw,1.875rem)}
+.profile p{margin-top:1.25rem;max-width:44em;font-size:clamp(1.375rem,2.5vw,2.125rem);line-height:1.4;letter-spacing:-.01em;text-wrap:pretty}
+
+.directory{--focus:var(--glow);background:var(--ink);color:var(--white);padding-block:clamp(4rem,8vw,7rem)}
+.directory .wrap{display:grid;gap:2.5rem clamp(2rem,6vw,6rem)}
+.dir-head p{margin-top:1rem;max-width:24em;color:#d3e3da;font-size:1.125rem}
+.directory dl>div{display:grid;gap:.5rem 2rem;padding:1.125rem 0;border-top:1px solid #45695f}
+.directory dl>div:last-child{border-bottom:1px solid #45695f}
+.directory dt{font:700 1.375rem/1.2 var(--sign)}
+.directory dd{display:flex;flex-wrap:wrap;gap:.375rem}
+.directory dd span{background:var(--c);color:var(--ink);padding:.2rem .6rem;border-radius:4px;font-size:.9375rem;font-weight:700;line-height:1.4}
+.lucia{--c:var(--coral)}.cebu{--c:var(--pink)}.davao{--c:var(--sky)}.market{--c:var(--leaf)}.dept{--c:var(--amber)}
+
+.experience{padding-block:clamp(4.5rem,9vw,8rem)}
+.job{scroll-margin-top:1.5rem}
+.job header{background:var(--c);padding:1.375rem 1.5rem 1.5rem}
+.job h3{font-size:1.625rem}
+.where{margin-top:.625rem;font-weight:700}
+.when{font-variant-numeric:tabular-nums}
+.job li{padding-block:.95rem;border-bottom:1px solid #c3d2ca;max-width:68ch}
+.job li:last-child{border-bottom:0}
+.now{margin-top:2.5rem}
+.now h3{font-size:clamp(2rem,3.6vw,3rem)}
+.pair{display:grid;gap:3.5rem clamp(2rem,4vw,4rem);margin-top:4rem}
+.pair ul{padding-top:.5rem}
+.job:target header{outline:4px solid var(--ink);outline-offset:4px}
+
+.skills{background:var(--paper);padding-block:clamp(4rem,8vw,7rem)}
+.skills ul{display:grid;gap:0 clamp(2rem,6vw,6rem);margin-top:2rem}
+.skills li{padding-block:1.375rem;border-top:2px solid var(--ink);font-size:1.125rem;line-height:1.45}
+.skills strong{display:block;font:700 clamp(1.375rem,2.2vw,1.75rem)/1.2 var(--sign)}
+
+.education{padding-block:clamp(4rem,8vw,7rem);display:grid;gap:1.5rem 4rem}
+.education h3{font-size:clamp(1.5rem,2.6vw,2.125rem);margin-bottom:.75rem}
+.education .when{color:var(--muted)}
+
+.contact{background:var(--coral);padding-bottom:clamp(3.5rem,7vw,6rem)}
+.contact-awning{--c:var(--ink);--w:44px;height:44px;-webkit-mask:linear-gradient(#000 0 0) top/100% 50% no-repeat,radial-gradient(circle,#000 21px,transparent 22px) 0 0/44px 100%;mask:linear-gradient(#000 0 0) top/100% 50% no-repeat,radial-gradient(circle,#000 21px,transparent 22px) 0 0/44px 100%}
+.contact h2{padding-top:clamp(3rem,6vw,5rem);font-size:clamp(1.5rem,2.2vw,1.875rem)}
+address{font-style:normal;margin:1rem 0 2rem}
+.big{display:block;width:fit-content;max-width:100%;padding-block:.35rem;font:700 clamp(1.75rem,6.4vw,5.5rem)/1.1 var(--sign);letter-spacing:-.02em;text-decoration-thickness:3px;text-decoration-color:transparent;transition:text-decoration-color .2s}
+.big:hover{text-decoration-color:currentColor}
+address p{margin-top:1.25rem;font-size:1.25rem}
+
+@media (min-width:48rem){
+  .directory dl>div{grid-template-columns:1fr 1.25fr;align-items:center}
+  .pair,.skills ul{grid-template-columns:1fr 1fr}
+  .pair{row-gap:0}
+  .pair .job{display:grid;grid-template-rows:subgrid;grid-row:span 2;margin-bottom:3.5rem}
+  .pair .job:nth-child(n+3){margin-bottom:0}
+  .education{grid-template-columns:1fr 2fr}
+}
+@media (min-width:64rem){
+  .directory .wrap{grid-template-columns:1fr 2.6fr}
+  .now{display:grid;grid-template-columns:1fr 1.6fr;gap:clamp(2rem,4vw,4rem)}
+  .now header{padding:2rem}
+  .now li:first-child{padding-top:0}
+}
+
+/* Opening moment: the shops switch on in career order */
+@media (prefers-reduced-motion:no-preference){
+  .win{animation:lights .7s var(--ease) calc(.25s + var(--i)*.16s) backwards}
+  @keyframes lights{from{filter:brightness(.28) saturate(.5)}35%{filter:brightness(.8)}50%{filter:brightness(.4)}}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+@media (forced-colors:active){.directory dd span,.job header{border:1px solid}}
+@media (max-width:22.5rem){.bar nav{font-size:.9375rem}}
