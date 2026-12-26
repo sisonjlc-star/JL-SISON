@@ -1,0 +1,150 @@
+:root{
+  --bg:#080808; --panel:#1b1b1b; --band:#101010; --line:#2b2b2b;
+  --white:#fff; --text:#a6a6a6; --dim:#8c8c8c;
+  --green:#388000; --green-line:#62c412;
+  --gutter:clamp(1.25rem,5vw,3rem);
+  --section:clamp(3.5rem,7vw,5.5rem);
+  --ease:cubic-bezier(.16,1,.3,1);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;color-scheme:dark;background:var(--bg)}
+body{margin:0;color:var(--text);font:400 1rem/1.65 Geist,"Segoe UI",sans-serif}
+h1,h2,h3,p,ul,ol,dl,dd{margin:0;padding:0}
+ul,ol{list-style:none}
+h1,h2,h3{color:var(--white);font-weight:700;line-height:1.2;text-wrap:balance}
+h2{font-size:clamp(1.625rem,3vw,2rem);letter-spacing:-.02em}
+h3{font-size:1.1875rem}
+a{color:inherit;text-underline-offset:.25em}
+svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+::selection{background:var(--green);color:var(--white)}
+:focus-visible{outline:2px solid var(--green-line);outline-offset:4px;border-radius:2px}
+main:focus{outline:none}
+.wrap{max-width:calc(60rem + 2*var(--gutter));margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:1rem;top:-6rem;z-index:9;background:var(--green);color:var(--white);padding:.75rem 1.25rem}
+.skip:focus{top:1rem}
+
+/* Menu bar hanging from the top edge */
+.bar{display:flex;justify-content:space-between;align-items:center;gap:0 2rem;max-width:72rem;margin-inline:auto;padding:.75rem clamp(1.25rem,7vw,6rem);background:var(--panel);border-radius:0 0 8px 8px}
+.bar nav{display:flex;flex-wrap:wrap;flex:1;justify-content:space-between;max-width:38rem;gap:0 1.25rem}
+.bar a{display:inline-flex;align-items:center;min-height:2.75rem;text-decoration:none;transition:color .2s}
+.bar a:hover{color:var(--white)}
+.icons{display:flex;gap:.25rem}
+.icons a{justify-content:center;width:2.75rem}
+.icons svg{width:1.25rem;height:1.25rem}
+
+/* Hero */
+.intro{display:grid;gap:3rem;align-items:center;padding-block:clamp(3rem,8vw,5rem) clamp(2.5rem,5vw,3.75rem)}
+h1{font-size:clamp(2.25rem,5vw,3rem);font-weight:800;letter-spacing:-.03em;line-height:1.12}
+.lead{margin-top:1.25rem;max-width:30rem;text-wrap:balance}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-width:min(100%,19rem);margin-top:2rem;padding:1rem 1.5rem;border:1px solid var(--green-line);border-radius:4px;background:var(--green);color:var(--white);font-weight:600;font-size:1rem;text-decoration:none;box-shadow:0 6px 28px rgb(72 160 0/.4);transition:background .2s,box-shadow .2s}
+.btn:hover{background:#2f6d00;box-shadow:0 8px 36px rgb(72 160 0/.55)}
+.btn svg{width:1.125rem;height:1.125rem;transition:translate .25s var(--ease)}
+.btn:hover svg{translate:5px 0}
+.btn:active{translate:0 1px}
+.photo{position:relative;display:grid;place-items:center;width:min(100%,21.875rem);aspect-ratio:1;border-radius:50%;background:#33413e;color:#dfe7e4;font:800 clamp(4rem,12vw,6rem)/1 Geist,"Segoe UI",sans-serif}
+.photo img{position:absolute;inset:0;width:100%;height:100%;border-radius:50%;object-fit:cover}
+
+.worked{padding-bottom:clamp(1rem,3vw,2rem)}
+.worked h2{font:400 1rem/1.65 Geist,"Segoe UI",sans-serif}
+.worked ul{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:1rem;margin-top:1rem}
+.worked li{display:grid;place-items:center;min-height:4.25rem;padding:.75rem;border:1px solid var(--line);border-radius:4px;color:var(--dim);font:700 1rem/1.25 Geist,"Segoe UI",sans-serif;text-align:center;text-wrap:balance;transition:color .25s,border-color .25s,translate .25s var(--ease)}
+.worked li:hover{color:var(--white);border-color:var(--green-line);translate:0 -4px}
+
+/* Content */
+.profile,.directory,.experience,.skills,.education,.contact{padding-block:var(--section)}
+.directory,.skills,.contact{border-top:1px solid var(--line)}
+.directory,.skills{background:var(--band);border-bottom:1px solid var(--line)}
+.profile p{margin-top:1rem;max-width:46rem;font-size:1.0625rem;text-wrap:pretty}
+.dir-head p{margin-top:.5rem}
+.directory dl{margin-top:2rem}
+.directory dl>div{display:grid;gap:.125rem 2rem;padding:.875rem 0;border-top:1px solid var(--line)}
+.directory dt,.skills strong{color:var(--white);font-weight:600}
+
+/* Career timeline: 149 columns, one per month from August 2014 to December 2026 */
+.timeline{margin-top:2rem}
+.timeline li{border-top:1px solid var(--line)}
+.timeline a{display:grid;gap:.5rem 2rem;padding:.75rem 0;text-decoration:none}
+.timeline a:hover strong{text-decoration:underline;text-decoration-color:var(--green-line)}
+.what{line-height:1.45;font-size:.875rem}
+.what strong{display:block;color:var(--white);font-weight:600}
+.track{display:grid;grid-template-columns:repeat(149,minmax(0,1fr));align-items:center}
+.track>*{grid-row:1;grid-column:calc(var(--s) + 1)/span var(--d,12)}
+.span{height:.625rem;border-radius:2px;background:#666;transition:background .2s}
+.timeline a:hover .span{background:var(--white)}
+.current{background:var(--green-line)}
+.years{border-top:1px solid #555;font-size:.8125rem}
+.years span{padding-top:.375rem}
+
+.job{display:grid;gap:1.25rem 3rem;margin-top:2rem;padding-top:2rem;border-top:1px solid var(--line)}
+.timeline+.job{margin-top:3rem}
+.where{margin-top:.5rem;color:var(--white)}
+.job ul{list-style:disc;padding-left:1.125rem}
+.job li{padding-left:.25rem}
+.job li+li{margin-top:.625rem}
+.job li::marker{color:var(--green-line)}
+
+.skills ul{display:grid;gap:1.75rem 3rem;margin-top:2rem}
+.skills strong{display:block}
+
+.split{display:grid;gap:1.25rem 3rem}
+.education h3{margin-bottom:.5rem}
+
+address{font-style:normal;margin:1.25rem 0 1.5rem}
+.big{display:block;width:fit-content;max-width:100%;padding-block:.5rem;color:var(--white);font-size:clamp(1.125rem,2.4vw,1.5rem);font-weight:600;text-decoration-thickness:1px;text-decoration-color:var(--green-line)}
+.big:hover{text-decoration-thickness:2px}
+address p{margin-top:.75rem}
+
+@media (min-width:48rem){
+  .intro{grid-template-columns:1fr minmax(0,21.875rem)}
+  .timeline a{grid-template-columns:19rem 1fr;align-items:center}
+  .years{padding-left:21rem}
+  .directory dl>div{grid-template-columns:1fr 1.25fr}
+  .skills ul{grid-template-columns:1fr 1fr}
+  .job,.split{grid-template-columns:16rem 1fr}
+}
+@media (max-width:47.99rem){
+  /* one-line menu on phones; email and call links are in the hero and Contact */
+  .bar{padding:.5rem var(--gutter)}
+  .bar nav{gap:0 .5rem;font-size:.8125rem}
+  .icons{display:none}
+  .photo{width:min(70vw,17rem);margin-inline:auto}
+}
+/* Year labels no longer fit side by side: show every other one */
+@media (max-width:64rem){.years span:nth-child(even){display:none}}
+/* Motion: .motion is set only when the visitor allows it */
+@media screen{
+  .motion .bar{animation:drop .7s var(--ease) backwards}
+  .motion :is(h1,.lead,.btn){animation:rise .9s var(--ease) calc(.15s + var(--i,0)*.12s) backwards}
+  .motion .lead{--i:1}
+  .motion .btn{--i:2;animation:rise .9s var(--ease) .39s backwards,glow 3.2s ease-in-out 1.4s infinite}
+  .motion .btn:hover{animation-play-state:running,paused}
+  .motion .photo{animation:open 1.1s var(--ease) .25s backwards}
+  .motion .worked li{animation:rise .8s var(--ease) calc(.55s + var(--i,0)*.08s) backwards}
+  .motion .worked li:nth-child(2){--i:1}
+  .motion .worked li:nth-child(3){--i:2}
+  .motion .worked li:nth-child(4){--i:3}
+  .motion .worked li:nth-child(5){--i:4}
+
+  .motion .reveal:not(.in){opacity:0}
+  .motion .reveal.in{animation:rise .8s var(--ease) calc(var(--i,0)*.07s) backwards}
+  /* The career draws itself in the order it happened, earliest job first */
+  .motion .timeline .span{transform-origin:left}
+  .motion .timeline.in .span{animation:grow .9s var(--ease) calc(.25s + var(--n)*.28s) backwards}
+  .timeline li:nth-child(1){--n:4}
+  .timeline li:nth-child(2){--n:3}
+  .timeline li:nth-child(3){--n:2}
+  .timeline li:nth-child(4){--n:1}
+  .timeline li:nth-child(5){--n:0}
+}
+@keyframes drop{from{transform:translateY(-100%)}}
+@keyframes rise{from{opacity:0;transform:translateY(22px);filter:blur(6px)}}
+@keyframes open{from{opacity:0;transform:scale(.82)}}
+@keyframes grow{from{transform:scaleX(0)}}
+@keyframes glow{50%{box-shadow:0 8px 44px rgb(72 160 0/.75)}}
+
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition:none!important}
+}
+@media (forced-colors:active){.span{border:1px solid;background:CanvasText}}
